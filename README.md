@@ -42,6 +42,10 @@
 - references/review-coverage-checklist.md：强制审查覆盖清单
 - tests/manual-test-cases.md：人工验收用例\n- scripts/validate_public_package.py：公开包结构与隐私检查
 
+## 运行条件与兼容性
+
+本仓库提供审查规则与工作流程，不包含独立的 Word 文档引擎。实际读取、渲染、插入 Word 批注和保存副本，需要宿主 AI 工具具备相应的本地文件操作能力。Windows 环境下如需通过 Word COM 自动化，需安装桌面版 Microsoft Word，并由本地执行环境提供 COM 支持；其他平台需使用能够保留批注的 DOCX 编辑工具。封面视觉核验依赖文档转 PDF/图片的能力，无法渲染时应明确标记为未完成，不能仅凭文本抽取判定格式合格。
+
 ## 审查边界
 - 本 Skill 不替代指导教师的学术判断。
 - 不把相关关系写成因果关系。
