@@ -17,12 +17,13 @@
 本项目提供通用审查流程。不同学校的封面格式、字数要求、参考文献数量和批注标准存在差异，必须由使用者通过本地模板和配置文件提供，不能直接套用其他学校的要求。
 
 ## 安装
+
 ### Codex
 将整个文件夹放入个人 Skills 目录：
-- Windows：%USERPROFILE%\.codex\skills\undergraduate-opening-report-review\
-- macOS/Linux：~/.codex/skills/undergraduate-opening-report-review/
+- Windows：`%USERPROFILE%\.codex\skills\undergraduate-opening-report-review\`
+- macOS/Linux：`~/.codex/skills/undergraduate-opening-report-review/`
 
-确保 SKILL.md 位于该文件夹根目录。重启或刷新 Skill 列表后即可调用。
+确保 `SKILL.md` 位于该文件夹根目录。重启或刷新 Skill 列表后即可调用。
 
 ### 其他支持 Agent Skills 的工具
 可将本仓库作为 Skill 文件夹导入。不同工具对 Skill 自动发现目录的要求可能不同，请按对应工具文档安装。
@@ -34,16 +35,16 @@
 - “保留原稿，生成带有简洁 Word 批注的副本。”
 
 ## 本地规则配置
-复制 references/local-review-rules.template.md 为本地文件 references/local-review-rules.md，填写本校要求。该本地文件默认被 .gitignore 排除，不应上传学生个人信息或未公开的校内材料。
+复制 `references/local-review-rules.template.md` 为本地文件 `references/local-review-rules.md`，填写本校要求。该本地文件默认被 `.gitignore` 排除，不应上传学生个人信息或未公开的校内材料。
 
 ## 文件结构
-- SKILL.md：主技能说明
-- references/local-review-rules.template.md：本地规范配置模板
-- references/review-coverage-checklist.md：强制审查覆盖清单
-- tests/manual-test-cases.md：人工验收用例\n- scripts/validate_public_package.py：公开包结构与隐私检查
+- `SKILL.md`：主技能说明
+- `references/local-review-rules.template.md`：本地规范配置模板
+- `references/review-coverage-checklist.md`：强制审查覆盖清单
+- `tests/manual-test-cases.md`：人工验收用例
+- `scripts/validate_public_package.py`：公开包结构与隐私检查
 
 ## 运行条件与兼容性
-
 本仓库提供审查规则与工作流程，不包含独立的 Word 文档引擎。实际读取、渲染、插入 Word 批注和保存副本，需要宿主 AI 工具具备相应的本地文件操作能力。Windows 环境下如需通过 Word COM 自动化，需安装桌面版 Microsoft Word，并由本地执行环境提供 COM 支持；其他平台需使用能够保留批注的 DOCX 编辑工具。封面视觉核验依赖文档转 PDF/图片的能力，无法渲染时应明确标记为未完成，不能仅凭文本抽取判定格式合格。
 
 ## 审查边界
@@ -58,4 +59,4 @@
 初始公开版：v1.0.0
 
 ## License
-MIT，详见 LICENSE。
+MIT，详见 `LICENSE`。
