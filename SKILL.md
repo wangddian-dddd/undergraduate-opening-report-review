@@ -1,6 +1,6 @@
 ---
 name: undergraduate-opening-report-review
-description: Review and annotate Chinese undergraduate thesis proposal reports in Word. Supports two research designs: questionnaire-based descriptive studies and two-variable relationship studies (independent/dependent variables, hypotheses, correlation/regression). Select the matching review mode from the actual proposal; assess alignment among question, theory, variables, measures, sample, methods, and feasible data. Keep teacher comments concise and actionable.
+description: Review and annotate Chinese undergraduate thesis proposal reports in Word. Supports two research designs: questionnaire-based descriptive studies and two-variable relationship studies (independent/dependent variables, hypotheses, correlation/regression). Select the matching review mode from the actual proposal; verify teacher-approved titles, deliver anchored Word comments and a batch teacher supervision Markdown register, and assess alignment among question, theory, variables, measures, sample, methods, and feasible data. Keep teacher comments concise and actionable.
 ---
 
 # 本科毕业论文开题报告审查
@@ -35,6 +35,15 @@ description: Review and annotate Chinese undergraduate thesis proposal reports i
 - 双变量型：两个变量分别综述及关系综述、调查对象与问卷设计、变量测量、样本特征、适用信效度与关系检验、结论及启示前后对应；按实际设计检查理论与假设，不误套企业问题—对策目录，不强加复杂模型。
 - 审查意见锚定具体目录标题和可执行修改方向，例如“现状分析与问题分析内容重复，请明确各自的分析内容。”“建议按调查维度设置结果分析的二级标题。”“目前目录缺少两个变量的关系研究，请补充相应分析内容。”
 - 逐人记录内部核查结果：选题理由总字数、三部分字数和比例、目录逐级核查及题目—目标—方法对应情况（通过/需改/无法核实及依据）。批量审查亦不得跳项。发现实质问题必须有批注，合格不机械批注；交付前复核这两项均有实际判断，只写学生能操作的简短意见，不把统计表或审查推理整段写入批注。
+
+## 定题强制核查与批注验收
+
+- 先读取教师最新确认的最终选题名单，按学号一对一匹配全部报告；没有名单时标为待核，不以学生自报题目代替定题。检查缺件、重件、未知学号。学生报告中的题目变化不能自动视为已获批准。
+- 对照名单分别逐字比对封面和开题表中的题目，包含多行题名；仅容许排版空格及全半角差异，不忽略词语增删、研究对象、企业名称、范围或变量变化。仅有一处题名时以实际模板为准并注明不适用的字段。
+- 优先使用 `scripts/review_checks.py titles local/approved_titles.json <报告目录>` 实际抽取 Word 字段，批注后对交付目录再次执行。支持常见模板及 `--layout` 指定字段标签；若模板不同、字段不清或旧 .doc 无法读取，改用可靠 Word 工具逐处核验并记录实际值和位置，不能将无法核查标为通过。使用者自行提供本地清单，不随公开包附送。
+- 正文研究对象、研究目标、目录、方法、维度或变量另行人工核对。企业实名和匿名代号需按教师要求统一，不擅自推断企业已更换。
+- 每个不一致的题名位置都须有准确锚定的简短批注，给出教师确认的题目；两处都错就两处均提醒，不能用表内批注代替封面批注。正文对象错位也应在实际错位处标出。已有对应批注保留，不能因为“有批注”而默认覆盖完成。
+- 逐份完成 [强制审查覆盖清单](references/review-coverage-checklist.md)；按其中机械检查与交付规则确认真实锚点、正文及原批注保留，并在实际 Word 或可靠兼容应用中检查显示。程序结果不能替代正文语义判定及版式检查。
 
 ## 一、共同审查流程
 
@@ -176,7 +185,7 @@ description: Review and annotate Chinese undergraduate thesis proposal reports i
 6. 研究目标无法由研究内容和方法实现。
 7. 参考文献及写作计划中的明确错误。
 
-对不影响开题质量的细枝末节，不必逐处批注。相同问题集中说明，避免重复评论。
+对不影响开题质量的细枝末节，不必逐处批注。相同问题集中说明，避免重复评论；相同题名在封面和表内分别错误时，仍须各自锚定批注。
 
 ## 八、Word文件操作要求
 
@@ -190,7 +199,14 @@ description: Review and annotate Chinese undergraduate thesis proposal reports i
 
 ## 九、交付与迭代
 
-交付时简要概括最重要的两三项问题，并提供批注版文件，不在聊天中重复整份批注内容。
+交付时简要说明审查范围、批注版文件位置及未核实事项，不在聊天中重复整份批注内容。
+
+**批量审查必交一份 `开题报告审查汇总.md`，与批注版 Word 保存在同一交付文件夹。** 三部分合并到同一文件：
+1. 教师监督汇总表：问题类别、涉及学生姓名、复审重点。逐人依据已核实问题归类，列全姓名，同类去重；严重核心问题用 🔴，一般问题不拔高。
+2. 重点监督名单：姓名及严重问题的简短原因。
+3. 未审查名单：未收到、未审查或未完整核查的学生姓名及原因，无则注明无。
+
+复审仅列尚未解决及新增问题；不得凭历史批注或推测归类。推荐用 `scripts/review_checks.py summary local/verified_records.json <交付目录>/开题报告审查汇总.md` 从本轮核查记录生成，并核验文件实际存在、UTF-8 可读、三部分齐全。所有名单和实际文件严格留在授权本地工作目录。
 
 用户审阅后，优先根据明确反馈校准批注语气、长度和判断尺度。只有重复出现或用户明确确认的偏好，才沉淀为通用规则；单个案例的特殊要求不泛化。
 

@@ -16,3 +16,11 @@ students/
 *.tmp
 .DS_Store
 Thumbs.db
+
+__pycache__/
+*.pyc
+开题报告审查汇总.md
+approved_titles.json
+verified_records.json
+expected.json
+title_layout.json

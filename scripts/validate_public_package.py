@@ -4,7 +4,8 @@ root = Path(__file__).resolve().parents[1]
 required = ["SKILL.md", "README.md", "LICENSE", ".gitignore",
             "references/local-review-rules.template.md",
             "references/review-coverage-checklist.md",
-            "tests/manual-test-cases.md", "scripts/validate_public_package.py"]
+            "tests/manual-test-cases.md", "scripts/validate_public_package.py",
+            "scripts/review_checks.py", "tests/test_review_checks.py"]
 missing = [x for x in required if not (root / x).is_file()]
 if missing:
     raise SystemExit(f"Missing required files: {missing}")
@@ -16,7 +17,7 @@ if not re.search(r"(?m)^name:\s*undergraduate-opening-report-review\s*$", front)
     raise SystemExit("Invalid or missing Skill name in frontmatter")
 if not re.search(r"(?m)^description:\s*.+", front):
     raise SystemExit("Missing Skill description")
-for section in ["每份报告必查", "研究内容与目录审查", "Word文件操作要求", "跨用户复用与本地配置"]:
+for section in ["每份报告必查", "研究内容与目录审查", "Word文件操作要求", "跨用户复用与本地配置", "定题强制核查与批注验收", "开题报告审查汇总.md"]:
     if section not in skill:
         raise SystemExit(f"Missing required section: {section}")
 for path in root.rglob("*"):
