@@ -135,6 +135,7 @@ class TestReview(unittest.TestCase):
                         "goals": "pass",
                         "outline": "pass",
                         "method": "pass",
+                        "sampling_reach": "issue",
                     },
                 },
                 "citation": {

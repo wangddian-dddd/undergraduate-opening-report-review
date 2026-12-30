@@ -19,7 +19,7 @@ CHECKS = ("topic", "reason", "literature", "goals", "outline", "method",
           "focus", "schedule", "references", "consistency")
 DETAILS = ("approved_title", "concept_alignment", "cover", "reason_layout",
            "reason_total", "reason_balance", "citation")
-ALIGN_KEYS = ("literature", "references", "goals", "outline", "method")
+ALIGN_KEYS = ("literature", "references", "goals", "outline", "method", "sampling_reach")
 STATUS = {"pass", "issue", "unknown", "na"}
 PROVINCES = {
     "河北", "河南", "山东", "山西", "辽宁", "吉林", "黑龙江", "江苏", "浙江",
